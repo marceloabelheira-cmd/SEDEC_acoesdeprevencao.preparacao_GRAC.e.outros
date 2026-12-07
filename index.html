@@ -1944,7 +1944,7 @@ const ACOES = [
 
   /* Comitê El Niño (a partir de 02/07/2026) */
   {p:"en", id:"en-decreto", dt:"2026-07-02", en:"comite", tipo:"pre", g:"comite", dia:"02", mes:"jul 26", titulo:"Instituição do Comitê El Niño", resumo:"Decreto nº 50.357 e Resolução SEDEC nº 587 · estrutura de governança e composição", faixa:"Decreto nº 50.357 institui o Comitê Estadual de Enfrentamento aos Efeitos do El Niño", data:"2 de julho de 2026", capa:"en_decreto_p1.jpg"},
-  {p:"en", id:"en-live-municipios", dt:"2026-08-12", en:"comite", tipo:"evt", g:"comite", dia:"12", mes:"ago 26", titulo:"Live com os municípios: Comitês Municipais", resumo:"Apresentação do modelo de decreto municipal de instituição do Comitê", faixa:"Live com os municípios · Modelo de decreto para os Comitês Municipais do El Niño", data:"12 de agosto de 2026", capa:"en_live_decreto.jpg"},
+  {p:"en", id:"en-live-municipios", dt:"2026-08-12", en:"comite", tl:true, tipo:"evt", g:"comite", dia:"12", mes:"ago 26", titulo:"Live com os municípios: Comitês Municipais", resumo:"Apresentação do modelo de decreto municipal de instituição do Comitê", faixa:"Live com os municípios · Modelo de decreto para os Comitês Municipais do El Niño", data:"12 de agosto de 2026", capa:"en_live_decreto.jpg"},
   {p:"en", id:"en-uerj", dt:"2026-08-20", en:"comite", tipo:"evt", g:"comite", dia:"20", mes:"ago 26", titulo:"Lançamento do Comitê na UERJ", resumo:"Mobilização dos 92 municípios: Antecipar e Reagir", faixa:"Lançamento do Comitê El Niño na UERJ · Mobilização dos municípios", data:"20 de agosto de 2026", capa:"en_uerj.jpg"},
   {p:"en", id:"en-plenaria-1", dt:"2026-09-15", en:"comite", tipo:"gov", g:"comite", dia:"15", mes:"set 26", titulo:"1ª Reunião Plenária do Comitê", resumo:"Panorama das ações e alinhamento dos próximos passos", faixa:"1ª Reunião Plenária do Comitê El Niño", data:"15 de setembro de 2026", capa:"en_plen1.jpg"},
   {p:"en", id:"en-plenaria-2", dt:"2026-10-20", en:"comite", tipo:"gov", g:"comite", dia:"20", mes:"out 26", titulo:"2ª Reunião Plenária do Comitê", resumo:"Resultados das Câmaras Técnicas e novas medidas aprovadas", faixa:"2ª Reunião Plenária do Comitê El Niño", data:"20 de outubro de 2026", capa:"en_plen2.jpg"},
@@ -1970,8 +1970,8 @@ const soEN = {ci:false, if:false, vg:false, cl:false};
 const casaDe = a => a.casa || a.p;
 const tempDe = a => a.p==="ci" ? (a.temp||"2526") : (a.ci ? "2627" : null);
 const dataDe = a => { if (a.dt) return a.dt; const m=/^(\d{4})-(\d{2})$/.exec(a.g||""); if(!m) return ""; const d=(String(a.dia||"").match(/\d+/)||["15"])[0]; return `${m[1]}-${m[2]}-${d.padStart(2,"0")}`; };
-const temaDe = a => { const c=casaDe(a); if(c==="ci") return "Chuvas Intensas " + (tempDe(a)==="2627"?"2026/2027":"2025/2026"); if(c==="if") return "Incêndios Florestais"; if(c==="cl") return "Calor Extremo"; return "Ação transversal"; };
-const homeDe = a => { const c=casaDe(a); if(c==="ci") return tempDe(a)==="2627"?"inicio":"chuvas-2025-2026"; return PAINEIS[c].home; };
+const temaDe = a => { const c=casaDe(a); if(c==="ci") return "Chuvas Intensas " + (tempDe(a)==="2627"?"2026/2027":"2025/2026"); if(c==="if") return "Incêndios Florestais"; if(c==="cl") return "Calor Extremo"; if(a.p==="en" && a.en==="comite") return "Governança do Comitê El Niño"; return "Ação transversal"; };
+const homeDe = a => { if(a.p==="en" && a.en==="comite") return "governanca"; const c=casaDe(a); if(c==="ci") return tempDe(a)==="2627"?"inicio":"chuvas-2025-2026"; return PAINEIS[c].home; };
 const DECRETO = "2026-07-02";
 let tempCI = "2627";
 const abaDe = a => casaDe(a)==="vg" ? "Visão geral" : temaDe(a);
@@ -2100,7 +2100,7 @@ function renderHome(pk){
   const TT = pk==="ci" ? P.temporadas[tempCI] : null;
   if (TT && tempCI==="2627") P = Object.assign({}, P, {eyebrow:TT.eyebrow, lead:TT.lead, links:TT.links, grupos:TT.grupos, tipos:Object.assign({}, PAINEIS.ci.tipos, PAINEIS.en.tipos)});
   if (TT && tempCI==="2526") P = Object.assign({}, P, {eyebrow:"Chuvas Intensas · Temporada 2025/2026"});
-  const todas = pk==="vg" ? ACOES.filter(a=>!(a.p==="en" && a.en==="comite") && !a.destaque)
+  const todas = pk==="vg" ? ACOES.filter(a=>!(a.p==="en" && a.en==="comite" && !a.tl) && !a.destaque)
     : pk==="cl" ? ACOES.filter(a=>a.cl)
     : pk==="en" ? ACOES.filter(a=>a.p==="en" || a.en)
     : pk==="ci" ? (tempCI==="2627" ? ACOES.filter(a=>(a.p==="ci"&&a.temp==="2627") || a.ci) : ACOES.filter(a=>a.p==="ci" && a.temp!=="2627"))
@@ -2137,7 +2137,7 @@ function renderHome(pk){
   const stats = (P.stats ? P.stats(lista) : []).concat([[prontas,"com registro publicado"]])
     .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   const gov = pk==="vg" ? ACOES.filter(a=>a.p==="en" && a.en==="comite").sort((x,y)=>dataDe(x).localeCompare(dataDe(y))) : [];
-  const govHTML = gov.length ? `<section class="govb" aria-label="Governança do Comitê El Niño">
+  const govHTML = gov.length ? `<section class="govb" id="governanca" aria-label="Governança do Comitê El Niño">
       <div class="govb-h"><div><div class="eyebrow">Governança do Comitê El Niño</div><h2>Decreto, mobilização dos municípios e plenárias</h2><p>Os marcos de governança do Comitê aparecem aqui de forma resumida. O funcionamento completo do Comitê, as Câmaras Técnicas e o acompanhamento do fenômeno estão no Portal El Niño.</p></div>
       <a class="btn govb-go" href="https://marceloabelheira-cmd.github.io/COMITE_ELNINO_PORTAL/" target="_blank" rel="noopener">Abrir o Portal El Niño ↗</a></div>
       <div class="govb-l">${gov.map(a=>`<a class="govc" href="#${a.id}">${a.capa?`<img src="${IMGSRC(a.capa)}" alt="">`:''}<span><small>${a.dia?esc(a.dia)+"/"+esc(a.mes.split(' ')[0]):esc(a.data)}</small><b>${esc(a.titulo)}</b></span></a>`).join("")}</div>
@@ -2192,7 +2192,7 @@ function renderDetail(a){
   const i = L.indexOf(a), prev = L[i-1], next = L[i+1], t = P.tipos[a.tipo];
   app.innerHTML = `
     <section class="in dhead">
-      <a class="back" href="#${homeDe(a)}">← ${esc(abaDe(a))}: todas as ações</a>
+      <a class="back" href="#${homeDe(a)}">← ${a.p==="en" && a.en==="comite" ? "Visão geral · Governança do Comitê" : esc(abaDe(a))+": todas as ações"}</a>
       <h1>${esc(a.faixa)}</h1>
       ${a.prog?`<div class="prog-bar"><b>Programado</b> Este exercício ainda não foi realizado. Data prevista: ${esc(a.data.split(' ·')[0])}.</div>`:''}<div class="dmeta"><span class="type" style="--c:${t.cor}"><i></i>${t.nome}</span><span>${esc(a.data)}</span>${a.en?'<span class="badge en big">Comitê El Niño</span>':''}<span class="pos">Ação ${i+1} de ${L.length}</span></div>
     </section>
@@ -2212,14 +2212,15 @@ function route(){
   const h = location.hash.slice(1);
   const a = ACOES.find(x=>x.id===h);
   let homeP = Object.keys(PAINEIS).find(k=>PAINEIS[k].home===h);
-  if (h==="comite") homeP = "vg";
+  if (h==="comite" || h==="governanca") homeP = "vg";
   if (h==="chuvas-2025-2026"){ homeP="ci"; tempCI="2526"; }
   else if (h==="inicio" || h==="chuvas-2026-2027"){ homeP = "ci"; tempCI="2627"; }
   if (h==="produtos"){ setChrome("ci"); document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current","false")); document.getElementById("moreLink").setAttribute("aria-current","page"); document.getElementById("foot").textContent="SEDEC-RJ · GIGR-SEIF"; renderProdutos(); window.scrollTo(0,0); return; }
-  if (a){ setChrome(casaDe(a)); renderDetail(a); }
+  if (a){ setChrome(a.p==="en" && a.en==="comite" ? "vg" : casaDe(a)); renderDetail(a); }
   else { const pk = homeP || "vg"; setChrome(pk); renderHome(pk); }
   layoutGalleries();
-  window.scrollTo(0,0);
+  const gv = h==="governanca" && document.getElementById("governanca");
+  if (gv) gv.scrollIntoView(); else window.scrollTo(0,0);
 }
 
 /* ampliação de fotos */
