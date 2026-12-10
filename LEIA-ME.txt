@@ -1,0 +1,12 @@
+ATUALIZAÇÃO · Simulado de Campo de 08/12/2026 realizado
+
+Repositório: SEDEC_acoesdeprevencao.preparacao_GRAC.e.outros
+
+1. Descompacte este ZIP.
+2. No GitHub: Add file > Upload files.
+3. Arraste JUNTOS o arquivo index.html e a pasta img (com as 8 fotos novas sgx_*.jpg).
+   A pasta img já existe no repositório. As fotos novas entram nela, e nada é apagado.
+4. Clique em Commit changes.
+5. Não apague as pastas LOTE_1_fotos, LOTE_2_fotos e LOTE_3_fotos_e_video.
+
+A página atualiza em 1 a 2 minutos.
