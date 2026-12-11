@@ -1,12 +1,20 @@
-ATUALIZAÇÃO · Simulado de Campo de 08/12/2026 realizado
+ATUALIZAÇÃO · 11/12/2026
+- Simulado de Evacuação Escolar (26/11/2026), com destaque para Duque de Caxias
+- Celebração dos 60 anos da Defesa Civil RJ (10/12/2026)
+- Link do Painel da Feira de Defesa Civil em Teresópolis
+- Prévia bonita do link (título, descrição e imagem ao compartilhar)
 
 Repositório: SEDEC_acoesdeprevencao.preparacao_GRAC.e.outros
 
 1. Descompacte este ZIP.
 2. No GitHub: Add file > Upload files.
-3. Arraste JUNTOS o arquivo index.html e a pasta img (com as 8 fotos novas sgx_*.jpg).
-   A pasta img já existe no repositório. As fotos novas entram nela, e nada é apagado.
-4. Clique em Commit changes.
+3. Arraste JUNTOS: index.html, preview.jpg e a pasta img (18 fotos novas).
+   - preview.jpg fica na raiz, ao lado do index.html, com esse nome exato.
+   - A pasta img já existe: as fotos novas entram nela e nada é apagado.
+4. Commit changes.
 5. Não apague as pastas LOTE_1_fotos, LOTE_2_fotos e LOTE_3_fotos_e_video.
 
-A página atualiza em 1 a 2 minutos.
+PRÉVIA DO LINK
+- Espere 1 a 2 minutos depois do commit.
+- O WhatsApp guarda a prévia antiga por um tempo. Para forçar a nova, envie o link com ?v=2 no fim:
+  https://marceloabelheira-cmd.github.io/SEDEC_acoesdeprevencao.preparacao_GRAC.e.outros/?v=2
